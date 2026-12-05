@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.arenaduel.game'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.arenaduel.game"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        release {
+            // Keystore local gerado para testes. Para publicar na Play Store,
+            // gere o seu próprio keystore e troque estes valores (ver README).
+            storeFile file("arenaduel-release.keystore")
+            storePassword "arenaduel"
+            keyAlias "arenaduel"
+            keyPassword "arenaduel"
+        }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+        }
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Sem dependências externas: o jogo é HTML5/Canvas dentro da WebView
+    // e o multiplayer usa socket.io-client empacotado em assets (JS).
+}

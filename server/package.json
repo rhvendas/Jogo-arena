@@ -1,0 +1,17 @@
+{
+  "name": "arena-duel-server",
+  "version": "1.0.0",
+  "description": "Servidor autoritativo do ARENA DUEL",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node ../tests/test-two-clients.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b1e">
+<title>ARENA DUEL — Batalha Online 1v1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="conn-pill" class="conn-pill connecting"><span class="conn-dot"></span><span id="conn-text">Conectando…</span></div>
+<div id="toasts" aria-live="polite"></div>
+
+<div id="app">
+
+  <!-- ============ MENU ============ -->
+  <section id="screen-menu" class="screen active">
+    <div class="logo-wrap">
+      <h1 class="logo">ARENA<span>DUEL</span></h1>
+      <p class="tagline">BATALHA ONLINE 1V1 EM TEMPO REAL</p>
+    </div>
+
+    <div class="profile-card" id="menu-profile">
+      <div class="profile-avatar" id="menu-avatar">😀</div>
+      <div class="profile-info">
+        <div class="profile-name-row">
+          <span class="profile-name" id="menu-name">Jogador</span>
+          <span class="level-badge">Nv <span id="menu-level">1</span></span>
+        </div>
+        <div class="xp-bar"><div class="xp-fill" id="menu-xp-fill" style="width:0%"></div></div>
+        <div class="profile-sub"><span id="menu-xp-text">0 XP</span> · <span class="coins">🪙 <span id="menu-coins">0</span></span></div>
+      </div>
+      <button class="icon-btn" id="btn-edit-profile" title="Editar perfil" aria-label="Editar perfil">✏️</button>
+    </div>
+
+    <div class="menu-buttons">
+      <button class="btn btn-primary btn-big" id="btn-play">⚔️ JOGAR ONLINE</button>
+      <button class="btn btn-secondary" id="btn-create">🏟️ CRIAR SALA</button>
+      <button class="btn btn-secondary" id="btn-join">🔑 ENTRAR EM UMA SALA</button>
+      <button class="btn btn-ghost" id="btn-customize">🎨 PERSONALIZAR</button>
+      <button class="btn btn-ghost" id="btn-stats">📊 ESTATÍSTICAS</button>
+    </div>
+
+    <button class="btn btn-icon-only settings-fab" id="btn-settings" title="Configurações" aria-label="Configurações">⚙️</button>
+    <p class="version">ARENA DUEL v1.0 · 3 modos · 1v1 online</p>
+  </section>
+
+  <!-- ============ CRIAR SALA ============ -->
+  <section id="screen-create" class="screen">
+    <h2 class="screen-title">🏟️ Criar Sala</h2>
+    <p class="screen-sub">Escolha o modo e compartilhe o código com seu adversário.</p>
+
+    <div class="mode-list">
+      <button class="mode-card selected" data-mode="arena">
+        <span class="mode-emoji">⚔️</span>
+        <span class="mode-name">Batalha de Arena</span>
+        <span class="mode-desc">HP 100 · zere o HP do rival ou tenha mais vida em 90s</span>
+      </button>
+      <button class="mode-card" data-mode="survival">
+        <span class="mode-emoji">🔥</span>
+        <span class="mode-name">Sobrevivência</span>
+        <span class="mode-desc">Desvie dos meteoros e bolas de fogo · quem viver mais, vence</span>
+      </button>
+      <button class="mode-card" data-mode="race">
+        <span class="mode-emoji">🏁</span>
+        <span class="mode-name">Corrida Maluca</span>
+        <span class="mode-desc">Segure para cima e desvie dos obstáculos · primeiro aos 100% vence</span>
+      </button>
+    </div>
+
+    <button class="btn btn-primary btn-big" id="btn-create-room">CRIAR SALA</button>
+
+    <div id="create-result" class="code-box hidden">
+      <p class="code-label">Sua sala está pronta! Código:</p>
+      <p class="room-code-big" id="create-code">------</p>
+      <div class="row">
+        <button class="btn btn-secondary" id="btn-copy-code">📋 COPIAR</button>
+        <button class="btn btn-secondary" id="btn-share-code">📤 COMPARTILHAR</button>
+      </div>
+      <button class="btn btn-primary" id="btn-go-lobby">IR PARA O LOBBY →</button>
+    </div>
+
+    <button class="btn btn-ghost" data-go="menu">← VOLTAR</button>
+  </section>
+
+  <!-- ============ ENTRAR EM SALA ============ -->
+  <section id="screen-join" class="screen">
+    <h2 class="screen-title">🔑 Entrar em uma Sala</h2>
+    <p class="screen-sub">Digite o código de 6 letras que seu adversário compartilhou.</p>
+    <input type="text" id="join-code" class="code-input" placeholder="ABC123" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <button class="btn btn-primary btn-big" id="btn-join-room">ENTRAR NA SALA</button>
+    <button class="btn btn-ghost" data-go="menu">← VOLTAR</button>
+  </section>
+
+  <!-- ============ LOBBY ============ -->
+  <section id="screen-lobby" class="screen">
+    <h2 class="screen-title">🏟️ Sala <span id="lobby-code" class="room-code-inline">------</span></h2>
+    <p class="screen-sub">Modo: <strong id="lobby-mode">—</strong></p>
+    <button class="btn btn-ghost btn-small" id="btn-lobby-copy">📋 Copiar código da sala</button>
+
+    <div id="lobby-banner" class="banner warn hidden"></div>
+
+    <div class="lobby-players">
+      <div class="lobby-player" id="lobby-player-0">
+        <div class="lobby-avatar">❓</div>
+        <div class="lobby-name">Aguardando jogador…</div>
+        <div class="lobby-status">—</div>
+      </div>
+      <div class="vs-badge">VS</div>
+      <div class="lobby-player" id="lobby-player-1">
+        <div class="lobby-avatar">❓</div>
+        <div class="lobby-name">Aguardando jogador…</div>
+        <div class="lobby-status">—</div>
+      </div>
+    </div>
+
+    <button class="btn btn-secondary btn-big" id="btn-ready">✋ ESTOU PRONTO</button>
+    <button class="btn btn-primary btn-big hidden" id="btn-start">▶️ INICIAR PARTIDA</button>
+    <p id="start-hint" class="hint"></p>
+    <button class="btn btn-danger" id="btn-leave">🚪 SAIR DA SALA</button>
+  </section>
+
+  <!-- ============ JOGO ============ -->
+  <section id="screen-game" class="screen screen-game">
+    <div class="hud">
+      <div class="hud-player" id="hud-p0">
+        <span class="hud-avatar" id="hud-p0-avatar">😀</span>
+        <div class="hud-bars">
+          <span class="hud-name" id="hud-p0-name">Jogador 1</span>
+          <div class="hp-bar"><div class="hp-fill" id="hud-p0-hp" style="width:100%"></div></div>
+          <div class="race-bar hidden" id="hud-p0-race-wrap"><div class="race-fill" id="hud-p0-race" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="hud-timer" id="hud-timer">90</div>
+        <div class="hud-mode" id="hud-mode">Arena</div>
+      </div>
+      <div class="hud-player right" id="hud-p1">
+        <div class="hud-bars">
+          <span class="hud-name" id="hud-p1-name">Jogador 2</span>
+          <div class="hp-bar"><div class="hp-fill" id="hud-p1-hp" style="width:100%"></div></div>
+          <div class="race-bar hidden" id="hud-p1-race-wrap"><div class="race-fill" id="hud-p1-race" style="width:0%"></div></div>
+        </div>
+        <span class="hud-avatar" id="hud-p1-avatar">😀</span>
+      </div>
+    </div>
+
+    <div id="game-banner" class="banner warn hidden"></div>
+
+    <div class="canvas-wrap">
+      <canvas id="game-canvas" width="800" height="500"></canvas>
+    </div>
+
+    <div id="controls" class="controls joystick-left">
+      <div class="joystick-zone">
+        <div id="joystick" class="joystick">
+          <div id="joystick-knob" class="joystick-knob"></div>
+        </div>
+        <p class="controls-hint">Mover</p>
+      </div>
+      <div class="action-buttons">
+        <button class="action-btn btn-skill" id="btn-skill">✨<span>HABILIDADE</span><span class="cd-label" id="skill-cd"></span></button>
+        <button class="action-btn btn-defend" id="btn-defend">🛡️<span>DEFESA</span></button>
+        <button class="action-btn btn-attack" id="btn-attack">⚔️<span>ATAQUE</span></button>
+      </div>
+    </div>
+
+    <button class="btn btn-ghost btn-small" id="btn-quit-game">🚪 Sair da partida</button>
+    <p class="controls-hint pc-hint">No PC: WASD/setas movem · J ataque · K defesa · L habilidade</p>
+  </section>
+
+  <!-- ============ RESULTADO ============ -->
+  <section id="screen-result" class="screen">
+    <h2 class="screen-title" id="result-title">🏆 Vitória!</h2>
+    <p class="screen-sub" id="result-subtitle">—</p>
+    <p class="result-winner" id="result-winner">—</p>
+
+    <div id="result-stats" class="result-stats"></div>
+    <div id="result-rewards" class="result-rewards"></div>
+    <p id="result-resent-note" class="hint hidden">Resultado reenviado após reconexão — estatísticas detalhadas indisponíveis.</p>
+
+    <button class="btn btn-primary btn-big" id="btn-rematch">🔄 JOGAR NOVAMENTE</button>
+    <button class="btn btn-secondary" id="btn-result-menu">🏠 VOLTAR AO MENU</button>
+  </section>
+
+  <!-- ============ PERSONALIZAR ============ -->
+  <section id="screen-customize" class="screen">
+    <h2 class="screen-title">🎨 Personalizar</h2>
+    <p class="screen-sub">Seu visual aparece para o adversário na sala e na arena.</p>
+
+    <div class="custom-preview">
+      <div class="profile-avatar big" id="custom-preview-avatar">😀</div>
+      <div class="profile-name" id="custom-preview-name">Jogador</div>
+    </div>
+
+    <label class="field-label" for="custom-name">Nome</label>
+    <input type="text" id="custom-name" class="text-input" maxlength="20" placeholder="Seu nome" autocomplete="off">
+
+    <label class="field-label">Avatar</label>
+    <div class="avatar-grid" id="avatar-grid"></div>
+
+    <label class="field-label">Cor</label>
+    <div class="color-grid" id="color-grid"></div>
+
+    <button class="btn btn-primary btn-big" id="btn-save-profile">💾 SALVAR</button>
+    <button class="btn btn-ghost" data-go="menu">← VOLTAR</button>
+  </section>
+
+  <!-- ============ ESTATÍSTICAS ============ -->
+  <section id="screen-stats" class="screen">
+    <h2 class="screen-title">📊 Estatísticas</h2>
+    <div class="stats-grid">
+      <div class="stat-box"><span class="stat-value" id="stats-wins">0</span><span class="stat-label">Vitórias</span></div>
+      <div class="stat-box"><span class="stat-value" id="stats-losses">0</span><span class="stat-label">Derrotas</span></div>
+      <div class="stat-box"><span class="stat-value" id="stats-level">1</span><span class="stat-label">Nível</span></div>
+      <div class="stat-box"><span class="stat-value" id="stats-xp">0</span><span class="stat-label">XP</span></div>
+      <div class="stat-box"><span class="stat-value coins">🪙 <span id="stats-coins">0</span></span><span class="stat-label">Moedas</span></div>
+      <div class="stat-box"><span class="stat-value" id="stats-matches-count">0</span><span class="stat-label">Partidas</span></div>
+    </div>
+    <h3 class="section-subtitle">Últimas partidas</h3>
+    <div id="stats-matches" class="match-list"></div>
+    <button class="btn btn-ghost" data-go="menu">← VOLTAR</button>
+  </section>
+
+  <!-- ============ CONFIGURAÇÕES ============ -->
+  <section id="screen-settings" class="screen">
+    <h2 class="screen-title">⚙️ Configurações</h2>
+
+    <div class="setting-row">
+      <label for="set-sound">Som ligado</label>
+      <input type="checkbox" id="set-sound" class="toggle" checked>
+    </div>
+    <div class="setting-row">
+      <label for="set-music">Volume da música</label>
+      <input type="range" id="set-music" min="0" max="100" value="40">
+      <span class="range-value" id="set-music-val">40%</span>
+    </div>
+    <div class="setting-row">
+      <label for="set-sfx">Volume dos efeitos</label>
+      <input type="range" id="set-sfx" min="0" max="100" value="80">
+      <span class="range-value" id="set-sfx-val">80%</span>
+    </div>
+    <div class="setting-row">
+      <label for="set-joystick">Joystick</label>
+      <select id="set-joystick" class="select-input">
+        <option value="left">Esquerda</option>
+        <option value="right">Direita</option>
+      </select>
+    </div>
+    <button class="btn btn-secondary" id="btn-test-sound">🔊 TESTAR SOM</button>
+
+    <h3 class="section-subtitle">Servidor</h3>
+    <p class="screen-sub">Deixe vazio para usar o mesmo servidor do app. Para um servidor próprio, digite a URL completa (ex.: https://meu-servidor.onrender.com).</p>
+    <input type="url" id="set-server-url" class="text-input" placeholder="https://meu-servidor.onrender.com" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <p class="hint" id="settings-current-url">Servidor atual: mesma origem do app</p>
+    <button class="btn btn-primary btn-big" id="btn-save-settings">💾 SALVAR E RECONECTAR</button>
+    <button class="btn btn-ghost" data-go="menu">← VOLTAR</button>
+  </section>
+
+</div>
+
+<script src="vendor/socket.io.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
